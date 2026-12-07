@@ -8,7 +8,7 @@
   "botsWander": false,
   "start": { "x": 1, "y": 13, "dir": 0 },
   "player": {
-    "name": "Скирпикани",
+    "name": "Беляшик",
     "level": 13,
     "hp": 4415,
     "maxHp": 4415,
