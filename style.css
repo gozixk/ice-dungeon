@@ -1,0 +1,892 @@
+/* ============================================================================
+   CARNAGE 2007 — «ЛЕДЯНОЙ ГРОТ» (HTML5 / CSS3)
+   Все стили изолированы внутри .carnage-module, чтобы модуль можно было вставить
+   в любой шаблон PHP-движка (iframe / include) без конфликтов с основной темой.
+   Никаких внешних шрифтов и картинок: рельеф — CSS-градиенты + inline SVG-шум.
+   ============================================================================ */
+
+:root {
+  --cg-bg: #d9dce2;
+  --cg-bg-dark: #b8c0cc;
+  --cg-ink: #1b2634;
+  --cg-muted: #5a6878;
+  --cg-blue: #1d4f91;
+  --cg-ice-wall: #35a7d8;
+  --cg-ice-floor: #8ce0ff;
+  --cg-frame-hi: #8b9fb2;
+  --cg-frame-mid: #3a4d61;
+  --cg-frame-lo: #141e29;
+  --cg-metal-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.16'/></svg>");
+  --cg-stone-tex: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.09' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23s)' opacity='0.06'/></svg>");
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: #c4cbd5;
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  color: var(--cg-ink);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10px;
+}
+
+/* --- Корневой контейнер модуля: светлая каменная кладка #d9dce2 --- */
+.carnage-module {
+  position: relative;
+  width: 1156px;
+  max-width: 100%;
+  padding: 6px 10px 10px;
+  outline: none;
+  user-select: none;
+  background-color: var(--cg-bg);
+  background-image:
+    var(--cg-stone-tex),
+    linear-gradient(rgba(255, 255, 255, 0.34) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.26) 1px, transparent 1px),
+    linear-gradient(rgba(120, 133, 150, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 133, 150, 0.11) 1px, transparent 1px),
+    linear-gradient(180deg, #e2e5ea 0%, #d9dce2 45%, #cfd4dd 100%);
+  background-size:
+    120px 60px,
+    60px 30px,
+    60px 30px,
+    30px 15px,
+    30px 15px,
+    100% 100%;
+  border: 1px solid #8f9aa8;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 3px rgba(255, 255, 255, 0.22),
+    0 4px 14px rgba(25, 36, 50, 0.25);
+}
+
+/* --- Верхняя панель персонажа (как в Carnage 2007) --- */
+.top-status {
+  margin-bottom: 6px;
+}
+
+.vitals {
+  display: none; /* компактные числа доступны по наведению; основные бары — в строке локации */
+}
+
+.location-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 24px;
+  padding: 2px 8px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(205,213,224,0.55) 100%);
+  border: 1px solid #a5afbc;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.location-left,
+.location-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.char-name { color: #243447; white-space: nowrap; }
+.char-name b { color: #7a2618; }
+.loc-sep { color: #7c8897; }
+.loc-name { font-weight: bold; color: #1c466e; white-space: nowrap; }
+
+.gold-pill {
+  color: #6b4c05;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.ui-ico {
+  width: 12px;
+  height: 12px;
+  vertical-align: -2px;
+  display: inline-block;
+}
+
+.gold-pill,
+.char-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.mini-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 4px;
+  height: 18px;
+  line-height: 16px;
+  background: linear-gradient(#fff, #cdd5df);
+  border: 1px solid #8b96a5;
+  border-radius: 2px;
+  color: #1b2634;
+}
+.mini-icon-btn:hover { filter: brightness(1.06); }
+.mini-icon-btn:active { box-shadow: inset 0 1px 2px rgba(0,0,0,0.3); }
+
+.vital-bars-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 190px;
+}
+
+.vital-bar {
+  position: relative;
+  height: 6px;
+  background: #38414d;
+  border: 1px solid #232b35;
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.6), 0 1px 0 #fff;
+  overflow: hidden;
+}
+
+.vital-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 180ms ease-out;
+}
+
+.hp-bar .vital-fill {
+  background: linear-gradient(180deg, #9dff6b 0%, #2fd315 45%, #139700 100%);
+}
+.mp-bar .vital-fill {
+  background: linear-gradient(180deg, #ff8f7d 0%, #e82c1c 45%, #a81108 100%);
+}
+
+.text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #214f86;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.text-link:hover { color: #b02a17; }
+.dot-sep { color: #8b96a5; }
+
+/* --- Объёмные каменные/металлические рамки --- */
+.stone-frame {
+  position: relative;
+  padding: 4px;
+  border: 1px solid #0d151e;
+  border-radius: 5px;
+  background-color: #34475a;
+  background-image:
+    linear-gradient(135deg, rgba(185, 205, 224, 0.85) 0%, rgba(90, 112, 134, 0.4) 22%, rgba(15, 24, 34, 0.65) 55%, rgba(90, 112, 134, 0.45) 80%, rgba(185, 205, 224, 0.7) 100%),
+    var(--cg-metal-noise),
+    linear-gradient(180deg, #4a5f75 0%, #263646 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    0 3px 7px rgba(20, 30, 42, 0.32);
+}
+
+.stone-frame::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #08111a;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(150, 180, 205, 0.35),
+    inset 0 2px 5px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.stone-frame canvas {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Основная горизонтальная сцена --- */
+.dungeon-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  padding: 2px 0 8px;
+}
+
+/* 1. Вид от первого лица: 500×300 внутри рамки */
+.viewport-column {
+  flex: 0 0 auto;
+  width: 510px;
+}
+
+.viewport-frame {
+  width: 510px;
+  height: 310px;
+}
+
+.viewport-inner {
+  position: relative;
+  width: 500px;
+  height: 300px;
+  overflow: hidden;
+  background: #0d2c3d; /* мгновенный цвет до первого кадра — никаких чёрных экранов */
+}
+
+#fp-canvas {
+  width: 500px;
+  height: 300px;
+  cursor: default;
+}
+#fp-canvas.can-click { cursor: pointer; }
+
+.wall-bump {
+  animation: cg-wall-bump 150ms ease-out;
+}
+@keyframes cg-wall-bump {
+  0%   { transform: translateX(0); }
+  30%  { transform: translateX(-3px); }
+  65%  { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+
+.dungeon-timer {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 2px 10px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #16202c;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #f7f9fb 0%, #cfd6df 55%, #a8b3c0 100%);
+  border: 1px solid #485768;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.dungeon-timer.expired {
+  color: #9c140c;
+  background: linear-gradient(180deg, #ffe9e6 0%, #e7b4ae 100%);
+}
+
+.quality-switch {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 5;
+  display: flex;
+  gap: 3px;
+}
+
+.quality-btn {
+  width: 25px;
+  height: 18px;
+  padding: 0;
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 16px;
+  color: #1e2a38;
+  cursor: pointer;
+  background: linear-gradient(180deg, #f2f4f7 0%, #c4ccd6 100%);
+  border: 1px solid #2c3a49;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,0.4);
+}
+.quality-btn:hover { filter: brightness(1.08); }
+.quality-btn.active {
+  color: #ffffff;
+  background: linear-gradient(180deg, #4f8fc2 0%, #1f4e78 100%);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.5);
+  text-shadow: 0 1px 1px #0b1d2e;
+}
+
+.viewport-caption {
+  margin-top: 4px;
+  padding: 0 2px;
+  color: var(--cg-muted);
+  font-size: 10px;
+  min-height: 14px;
+}
+
+/* Всплывающие цифры урона над видом от первого лица */
+.fp-floaters {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floater {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffe066;
+  text-shadow: 0 1px 0 #5a1100, 0 0 6px rgba(0,0,0,0.85), 1px 1px 2px #000;
+  animation: cg-float-up 950ms ease-out forwards;
+  white-space: nowrap;
+}
+.floater.hurt { color: #ff5a4e; }
+.floater.heal { color: #7dff8a; }
+.floater.loot { color: #ffd23f; font-size: 14px; }
+.floater.info { color: #c8f1ff; font-size: 12px; }
+
+@keyframes cg-float-up {
+  0%   { opacity: 0; margin-top: 8px; }
+  15%  { opacity: 1; }
+  100% { opacity: 0; margin-top: -42px; }
+}
+
+.fp-hover-hint {
+  position: absolute;
+  z-index: 6;
+  display: none;
+  padding: 3px 7px;
+  font-size: 10px;
+  color: #eaf8ff;
+  background: rgba(13, 32, 48, 0.88);
+  border: 1px solid #6ec8ef;
+  border-radius: 2px;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+/* 2. Центральная колонка управления: ровно 160 px */
+.control-column {
+  flex: 0 0 160px;
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.minimap-frame {
+  width: 160px;
+  height: 160px;
+}
+
+#minimap-canvas {
+  width: 150px;
+  height: 150px;
+}
+
+.nav-pad {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  grid-template-rows: repeat(2, 34px);
+  gap: 4px;
+}
+
+/* Классические рельефные серые кнопки с синими стрелками */
+.nav-btn {
+  width: 42px;
+  height: 34px;
+  padding: 5px;
+  cursor: pointer;
+  border: 1px solid #737f8f;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f4f6f9 0%, #dde2e9 48%, #bcc4cf 100%);
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #96a1b0,
+    0 1px 2px rgba(20, 30, 42, 0.28);
+}
+.nav-btn svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--cg-blue);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,0.9));
+}
+.nav-btn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e6edf5 50%, #cbd5e2 100%);
+  border-color: #4f6c8f;
+}
+.nav-btn:active,
+.nav-btn.pressed {
+  background: linear-gradient(180deg, #b4bdc9 0%, #cdd5df 100%);
+  box-shadow:
+    inset 1px 2px 3px rgba(20, 32, 46, 0.38),
+    inset -1px -1px 0 #ffffff;
+  transform: translateY(1px);
+}
+.nav-btn:focus-visible {
+  outline: 2px solid #3d86c6;
+  outline-offset: 1px;
+}
+
+.compass-readout {
+  margin-top: 8px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #344255;
+  font-size: 10px;
+}
+.coords { font-weight: bold; letter-spacing: 0.2px; }
+.dir-badge {
+  padding: 1px 6px;
+  color: #1c466e;
+  background: rgba(255,255,255,0.5);
+  border: 1px solid #b3bdc9;
+  border-radius: 2px;
+}
+
+.target-btn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  font: inherit;
+  font-size: 10px;
+  color: #3c4a5c;
+  cursor: pointer;
+  background: linear-gradient(180deg, #eef1f5 0%, #c9d1dc 100%);
+  border: 1px solid #8d98a6;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgba(0,0,0,0.15);
+}
+.target-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #55657a;
+  stroke-width: 1.4;
+}
+.target-btn svg .fill-dot { fill: #b02a17; stroke: none; }
+.target-btn:hover { border-color: #4f6c8f; color: #1c466e; }
+.target-btn:active { box-shadow: inset 0 1px 2px rgba(0,0,0,0.3); transform: translateY(1px); }
+.target-btn.has-target {
+  border-color: #b02a17;
+  color: #8f1d0f;
+  background: linear-gradient(180deg, #fff2ef 0%, #ecc6c0 100%);
+}
+.target-btn.has-target svg { stroke: #b02a17; }
+
+/* 3. Большая карта подземелья: 420×300 внутри рамки */
+.bigmap-column {
+  flex: 0 0 auto;
+  width: 430px;
+}
+
+.bigmap-toolbar {
+  height: 18px;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+  color: #334155;
+}
+
+.bigmap-title { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bigmap-title b { color: #1c466e; }
+
+.map-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.lg-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.55);
+}
+.lg-bot   { background: #d91e2e; }
+.lg-chest { background: #ffd23f; border-radius: 1px; }
+.lg-boss  { background: #8e2de2; box-shadow: 0 0 4px #8e2de2; }
+.lg-exit  { background: #2fd66f; }
+
+.collapse-btn {
+  font: inherit;
+  font-size: 10px;
+  padding: 0 5px;
+  height: 16px;
+  line-height: 14px;
+  cursor: pointer;
+  color: #2b3a4d;
+  background: linear-gradient(#f8fafc, #c9d1dc);
+  border: 1px solid #8693a3;
+  border-radius: 2px;
+}
+.collapse-btn:hover { border-color: #4f6c8f; color: #1c466e; }
+
+.bigmap-frame {
+  width: 430px;
+  height: 310px;
+}
+
+#bigmap-canvas {
+  width: 420px;
+  height: 300px;
+  cursor: crosshair;
+}
+
+.map-expand-tab {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 310px;
+  padding: 0;
+  cursor: pointer;
+  border: 1px solid #758293;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #eef1f6 0%, #b9c3d0 100%);
+  box-shadow: inset 1px 0 0 #fff, 0 2px 4px rgba(0,0,0,0.2);
+  color: #24466e;
+  font-weight: bold;
+}
+.map-expand-tab span {
+  display: block;
+  writing-mode: vertical-rl;
+  margin: 12px auto;
+  letter-spacing: 1px;
+}
+.map-expand-tab:hover { background: linear-gradient(90deg, #ffffff 0%, #cbd8e8 100%); }
+
+/* --- Всплывающая карточка монстра --- */
+.mob-card {
+  position: absolute;
+  z-index: 50;
+  width: 254px;
+  background: linear-gradient(180deg, #f5f7fa 0%, #dde4ed 100%);
+  border: 2px solid #2c3c4e;
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.7),
+    0 8px 22px rgba(10, 20, 32, 0.42);
+}
+
+.mob-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 4px 8px;
+  font-weight: bold;
+  color: #f3f8ff;
+  background: linear-gradient(180deg, #4b647e 0%, #233447 100%);
+  border-bottom: 1px solid #101923;
+  text-shadow: 0 1px 1px #000;
+}
+.mob-card.is-boss .mob-card-head {
+  background: linear-gradient(180deg, #7a3ba8 0%, #341750 100%);
+}
+
+.mc-close {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  line-height: 12px;
+  font-size: 13px;
+  color: #dce8f5;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.mc-close:hover { background: #a82518; color: #fff; }
+
+.mob-card-body {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+}
+
+#mc-portrait {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  background: radial-gradient(circle at 50% 35%, #2f6f92 0%, #0d2434 100%);
+  border: 1px solid #5c6d80;
+  box-shadow: inset 0 0 6px rgba(0,0,0,0.6);
+}
+
+.mc-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mc-hp-bar {
+  position: relative;
+  height: 15px;
+  margin-bottom: 4px;
+  background: #3a2323;
+  border: 1px solid #5b3232;
+  overflow: hidden;
+}
+.mc-hp-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(180deg, #ff7d6d 0%, #d62215 50%, #9c1108 100%);
+  transition: width 200ms ease-out;
+}
+.mc-hp-bar span {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  line-height: 13px;
+  font-size: 9px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 1px 1px #000;
+}
+
+.mc-row {
+  line-height: 15px;
+  color: #2a3747;
+  white-space: nowrap;
+}
+.mc-row b { color: #142334; }
+.mc-dist { color: #5c6b7c; font-size: 10px; }
+
+.mob-card-actions {
+  display: flex;
+  gap: 6px;
+  padding: 0 8px 8px;
+}
+
+.mc-note {
+  display: none;
+  padding: 0 8px 7px;
+  font-size: 10px;
+  color: #9c2417;
+}
+.mc-note.visible { display: block; }
+
+/* Классические кнопки действий */
+.carnage-btn {
+  flex: 1 1 auto;
+  padding: 3px 10px;
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #223044;
+  cursor: pointer;
+  background: linear-gradient(180deg, #fbfcfe 0%, #d6dde6 55%, #b6c0cd 100%);
+  border: 1px solid #5c6c80;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0,0,0,0.2);
+}
+.carnage-btn:hover:not(:disabled) { filter: brightness(1.06); border-color: #2c4d75; }
+.carnage-btn:active:not(:disabled) { box-shadow: inset 0 1px 3px rgba(0,0,0,0.35); transform: translateY(1px); }
+.carnage-btn.primary {
+  color: #fff;
+  background: linear-gradient(180deg, #d85444 0%, #a82416 55%, #7d160b 100%);
+  border-color: #5e120a;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+}
+.carnage-btn.primary:hover:not(:disabled) { border-color: #3d0a04; }
+.carnage-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+
+/* --- Нижний мини-лог событий (стиль чата Carnage 2007) --- */
+.dungeon-log {
+  border: 1px solid #8b98a8;
+  background: #eef2f7;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 0 rgba(255,255,255,0.7);
+}
+
+.log-header {
+  height: 17px;
+  line-height: 16px;
+  text-align: center;
+  font-size: 9px;
+  font-weight: bold;
+  color: #2d3c4f;
+  background: linear-gradient(180deg, #dde3ec 0%, #aeb9c7 100%);
+  border-bottom: 1px solid #8b98a8;
+}
+
+.log-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  background: #f7f9fc;
+  border-bottom: 1px solid #c2cbd7;
+}
+
+.log-tab {
+  padding: 0 7px;
+  height: 16px;
+  font: inherit;
+  font-size: 10px;
+  color: #26364b;
+  cursor: pointer;
+  background: linear-gradient(#ffffff, #dfe5ee);
+  border: 1px solid #aeb9c7;
+  border-radius: 2px;
+}
+.log-tab.active {
+  background: #ffffff;
+  border-color: #5b7597;
+  color: #143c6b;
+  font-weight: bold;
+  box-shadow: inset 0 -2px 0 #4f8fc2;
+}
+.log-spacer { flex: 1 1 auto; }
+.combat-state {
+  padding-right: 4px;
+  font-size: 10px;
+  color: #4e5e72;
+}
+.combat-state.in-combat {
+  color: #b02020;
+  font-weight: bold;
+}
+
+.log-body {
+  height: 112px;
+  overflow-y: auto;
+  padding: 4px 8px;
+  background: #fbfcfe;
+  user-select: text;
+  line-height: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #9aa8b9 #e8edf3;
+}
+
+.log-line {
+  margin: 0 0 2px;
+  color: #243244;
+  word-wrap: break-word;
+}
+.log-time {
+  color: #c04a4a;
+  font-weight: bold;
+  margin-right: 4px;
+  font-size: 10px;
+}
+.log-line[data-cat="sys"] .log-msg {
+  color: #2b3e60;
+}
+.log-line .hl-sys {
+  background: #b9c9f5;
+  color: #10265e;
+  padding: 0 3px;
+  font-weight: bold;
+}
+.log-line .hl-warn { color: #b02020; font-weight: bold; }
+.log-line .hl-name { color: #143c6b; font-weight: bold; }
+.log-line .hl-boss { color: #7a1fa2; font-weight: bold; }
+.log-line .hl-hit  { color: #b02020; font-weight: bold; }
+.log-line .hl-heal { color: #1d7a2e; font-weight: bold; }
+.log-line .hl-gold { color: #8a6300; font-weight: bold; }
+
+.log-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  font-size: 9px;
+  color: #5b6a7d;
+  background: linear-gradient(#e6ebf2, #d3dae4);
+  border-top: 1px solid #b5c0ce;
+  flex-wrap: wrap;
+}
+.kbd-hints b { color: #2c405a; }
+.render-stat { white-space: nowrap; color: #3d5878; }
+
+/* --- Модальное окно --- */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 36, 50, 0.38);
+}
+.modal-window {
+  width: 380px;
+  max-width: 92%;
+  padding: 6px;
+  background-color: #2c3d50;
+}
+.modal-title {
+  padding: 5px 8px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(180deg, #4d6884 0%, #24364a 100%);
+  border: 1px solid #101923;
+  text-shadow: 0 1px 1px #000;
+}
+.modal-content {
+  padding: 10px;
+  background: #f4f7fb;
+  border-left: 1px solid #101923;
+  border-right: 1px solid #101923;
+  line-height: 17px;
+  user-select: text;
+}
+.modal-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 6px;
+}
+.modal-content td {
+  padding: 2px 4px;
+  border-bottom: 1px solid #d8e0ea;
+}
+.modal-content td:first-child { font-weight: bold; width: 130px; color: #1c466e; }
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 7px;
+  background: #e1e7ef;
+  border: 1px solid #101923;
+}
+
+[hidden] { display: none !important; }
+
+/* --- Адаптивность для узких окон / iframe --- */
+@media (max-width: 1180px) {
+  body { padding: 4px; }
+  .dungeon-stage { flex-wrap: wrap; justify-content: center; }
+  .vital-bars-inline { width: 140px; }
+}
+
+@media (max-width: 560px) {
+  .viewport-column { width: 100%; max-width: 510px; }
+  .viewport-frame { width: 100%; height: auto; }
+  .viewport-inner { width: 100%; height: auto; aspect-ratio: 5 / 3; }
+  #fp-canvas { width: 100%; height: 100%; }
+  .location-line { align-items: flex-start; flex-direction: column; }
+}
